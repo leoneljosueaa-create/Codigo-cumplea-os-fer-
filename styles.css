@@ -1,0 +1,114 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #ffe9f3);
+    text-align: center;
+    padding: 40px;
+    overflow-x: hidden;
+}
+
+/* Corazones flotando */
+.hearts::before,
+.hearts::after {
+    content: "♥";
+    position: fixed;
+    top: -10%;
+    left: 50%;
+    font-size: 40px;
+    color: #ff7aac80;
+    animation: float 6s infinite ease-in-out;
+}
+.hearts::after {
+    left: 20%;
+    animation-duration: 7s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0); opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+}
+
+.titulo {
+    font-size: 40px;
+    margin-bottom: 30px;
+    animation: fadeIn 1.2s ease;
+}
+
+.btn {
+    padding: 15px 25px;
+    background: #ff7aaf;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 15px #ff77b39f;
+}
+
+.btn:hover {
+    background: #ff5b97;
+    transform: scale(1.05);
+}
+
+.card {
+    background: white;
+    width: 75%;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #00000020;
+    animation: aparecer 0.8s ease forwards;
+}
+
+.oculto {
+    display: none;
+}
+
+/* IMÁGENES DE INICIO */
+.inicio-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+.inicio-gallery img {
+    width: 35%;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+/* GALERÍA GENERAL */
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 30%;
+    min-width: 150px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0002;
+    transition: 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+@keyframes aparecer {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.oculto {
+    display: none;
+}
